@@ -71,6 +71,12 @@ Le compte admin est créé par `npm run seed`, avec les valeurs du fichier `.env
 
 Une inscription normale crée toujours un compte **client** : le rôle `admin` ne peut pas être choisi à l'inscription.
 
+## Version en ligne (GitHub Pages)
+
+Le site React est publié sur **https://chaymaamri.github.io/biyou/** à chaque push sur `main` (voir `.github/workflows/deploy.yml`).
+
+GitHub Pages héberge seulement des fichiers statiques : le serveur Express et MongoDB ne tournent pas en ligne. Pour voir les produits, se connecter et passer des commandes, il faut lancer le projet en local (voir Installation).
+
 ## Routes de l'API
 
 Base : `http://localhost:3000/api`

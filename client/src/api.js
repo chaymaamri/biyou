@@ -10,19 +10,25 @@ export async function api(path, method = "GET", body) {
     headers.Authorization = `Bearer ${token}`;
   }
 
-  const response = await fetch(API_URL + path, {
-    method,
-    headers,
-    body: body ? JSON.stringify(body) : undefined,
-  });
-
-  const data = await response.json();
+  let response;
+  let data;
+  try {
+    response = await fetch(API_URL + path, {
+      method,
+      headers,
+      body: body ? JSON.stringify(body) : undefined,
+    });
+    data = await response.json();
+  } catch {
+    // Pas de réponse JSON : le serveur Express n'est pas lancé (ex : version GitHub Pages)
+    throw new Error("Le serveur n'est pas disponible pour le moment.");
+  }
 
   // Token expiré ou invalide : on déconnecte l'utilisateur
   if (response.status === 401 && token) {
     localStorage.removeItem("token");
     localStorage.removeItem("user");
-    window.location.href = "/connexion";
+    window.location.href = import.meta.env.BASE_URL + "connexion";
   }
 
   if (!response.ok) {

@@ -1,7 +1,9 @@
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 
-export default defineConfig({
+export default defineConfig(({ command }) => ({
+  // Sur GitHub Pages, le site est dans le sous-dossier /biyou/
+  base: command === "build" ? "/biyou/" : "/",
   plugins: [react()],
   server: {
     port: 5173,
@@ -10,4 +12,4 @@ export default defineConfig({
       "/api": "http://localhost:3000",
     },
   },
-});
+}));

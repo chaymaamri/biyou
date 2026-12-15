@@ -21,7 +21,7 @@ function Header() {
     <header className="header">
       <div className="container header-inner">
         <Link to="/" className="logo" onClick={closeMenu}>
-          <img src="/images/logo/logo.svg" alt="BIYOU" width="100" height="50" />
+          <img src={import.meta.env.BASE_URL + "images/logo/logo.svg"} alt="BIYOU" width="100" height="50" />
         </Link>
 
         <button className="menu-button" onClick={() => setMenuOpen(!menuOpen)}>
