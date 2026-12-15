@@ -71,11 +71,40 @@ Le compte admin est créé par `npm run seed`, avec les valeurs du fichier `.env
 
 Une inscription normale crée toujours un compte **client** : le rôle `admin` ne peut pas être choisi à l'inscription.
 
-## Version en ligne (GitHub Pages)
+## Mise en ligne (Render + MongoDB Atlas)
 
-Le site React est publié sur **https://chaymaamri.github.io/biyou/** à chaque push sur `main` (voir `.github/workflows/deploy.yml`).
+En production, un seul service Render fait tourner Express. Il sert l'API (`/api/...`) et le site React construit (`client/dist`). La configuration est dans `render.yaml`.
 
-GitHub Pages héberge seulement des fichiers statiques : le serveur Express et MongoDB ne tournent pas en ligne. Pour voir les produits, se connecter et passer des commandes, il faut lancer le projet en local (voir Installation).
+### 1. Base de données sur MongoDB Atlas (gratuit)
+
+1. Créer un compte sur https://www.mongodb.com/cloud/atlas, puis un cluster **M0 (Free)**.
+2. **Database Access** : créer un utilisateur avec un mot de passe.
+3. **Network Access** : ajouter `0.0.0.0/0` (Render n'a pas d'adresse IP fixe).
+4. **Connect > Drivers** : copier l'adresse et ajouter le nom de la base `biyou` avant le `?` :
+   `mongodb+srv://UTILISATEUR:MOTDEPASSE@cluster0.xxxxx.mongodb.net/biyou?retryWrites=true&w=majority`
+
+### 2. Remplir la base Atlas (depuis son PC)
+
+Dans PowerShell, dans le dossier `server`. Choisir un mot de passe admin **différent** de celui de la version locale :
+
+```powershell
+$env:MONGODB_URI="mongodb+srv://...mongodb.net/biyou?retryWrites=true&w=majority"
+$env:ADMIN_PASSWORD="UnMotDePasseSolide"
+npm run seed
+```
+
+### 3. Déploiement sur Render (gratuit)
+
+1. Créer un compte sur https://render.com avec GitHub.
+2. **New > Blueprint**, choisir le dépôt `biyou` : Render lit `render.yaml`.
+3. Coller l'adresse Atlas dans la variable `MONGODB_URI`, puis **Apply**.
+4. Après le build (quelques minutes), le site est disponible sur `https://biyou-xxxx.onrender.com`.
+
+Le plan gratuit de Render met le service en veille après 15 minutes sans visite. La première ouverture prend alors environ une minute.
+
+### Version GitHub Pages
+
+Une vitrine statique est aussi publiée sur https://chaymaamri.github.io/biyou/ (`.github/workflows/deploy.yml`). Elle n'a pas de serveur : la boutique y est vide.
 
 ## Routes de l'API
 

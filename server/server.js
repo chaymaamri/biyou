@@ -1,4 +1,5 @@
 import express from "express";
+import path from "path";
 import dotenv from "dotenv";
 import connectDB from "./config/database.js";
 import logger from "./middlewares/logger.js";
@@ -21,7 +22,7 @@ app.use(express.json());
 app.use(logger);
 
 // Route de test
-app.get("/", (req, res) => {
+app.get("/api", (req, res) => {
   res.status(200).json({ message: "API BIYOU fonctionne" });
 });
 
@@ -32,6 +33,20 @@ app.use("/api/products", productRoutes);
 app.use("/api/categories", categoryRoutes);
 app.use("/api/orders", orderRoutes);
 app.use("/api/messages", messageRoutes);
+
+// En production (Render), Express sert aussi le site React construit dans client/dist
+if (process.env.NODE_ENV === "production") {
+  const clientDist = path.resolve("../client/dist");
+  app.use(express.static(clientDist));
+
+  // Toutes les pages du site (/boutique, /panier...) renvoient index.html : React Router s'occupe du reste
+  app.use((req, res, next) => {
+    if (req.method === "GET" && !req.path.startsWith("/api")) {
+      return res.sendFile(path.join(clientDist, "index.html"));
+    }
+    next();
+  });
+}
 
 // Route introuvable (404)
 app.use((req, res) => {
