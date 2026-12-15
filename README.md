@@ -4,6 +4,10 @@ Projet du module **Développement Web Avancé** — Master E-Business, ESEN.
 
 Réalisé par **Chaima Amri** et **Ryma Mechlaoui**.
 
+**Site en ligne : https://biyou.onrender.com**
+
+(Hébergement gratuit : la première ouverture peut prendre une minute.)
+
 BIYOU est une boutique de bijoux en ligne. Les clients consultent les produits, remplissent un panier et commandent avec paiement à la livraison. Un administrateur gère les produits, les catégories, les commandes et les messages.
 
 ## Technologies
