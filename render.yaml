@@ -4,6 +4,7 @@ services:
     name: biyou
     runtime: node
     plan: free
+    region: frankfurt
     buildCommand: cd client && npm ci --include=dev && npm run build && cd ../server && npm ci
     startCommand: cd server && npm start
     envVars:
