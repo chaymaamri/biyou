@@ -1,0 +1,13 @@
+# Dépendances
+node_modules/
+
+# Build de React
+dist/
+
+# Variables d'environnement (contiennent des secrets)
+.env
+
+# Fichiers système / logs
+*.log
+.DS_Store
+Thumbs.db
