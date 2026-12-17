@@ -17,7 +17,7 @@ BIYOU est une boutique de bijoux en ligne. Les clients consultent les produits, 
 | Backend      | Node.js, Express, MongoDB, Mongoose                                  |
 | Sécurité     | JWT (`jsonwebtoken`), mots de passe hachés avec `bcryptjs`           |
 | Validation   | `express-validator`, plus les validations du schéma Mongoose         |
-| Frontend     | React (Vite), React Router, Context API                              |
+| Frontend     | React (Vite), React Router, Redux Toolkit (panier), Context API (auth) |
 
 ## Structure du projet
 
@@ -37,7 +37,8 @@ biyou-app/
     ├── public/images/         logo, photos des produits
     └── src/
         ├── api.js             appels à l'API (ajoute le token JWT)
-        ├── context/           AuthContext (connexion), CartContext (panier)
+        ├── redux/             store.js, cartSlice.js (panier : addToCart, removeFromCart, updateQuantity, clearCart)
+        ├── context/           AuthContext (connexion)
         ├── components/        Header, Footer, ProductCard...
         └── pages/             pages du site + pages admin
 ```

@@ -1,11 +1,12 @@
 import { useState } from "react";
 import { Link, NavLink, useNavigate } from "react-router-dom";
+import { useSelector } from "react-redux";
 import { useAuth } from "../context/AuthContext.jsx";
-import { useCart } from "../context/CartContext.jsx";
+import { selectCartCount } from "../redux/cartSlice.js";
 
 function Header() {
   const { user, logout } = useAuth();
-  const { count } = useCart();
+  const count = useSelector(selectCartCount);
   const navigate = useNavigate();
   const [menuOpen, setMenuOpen] = useState(false);
 

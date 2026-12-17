@@ -1,11 +1,18 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
+import { useDispatch, useSelector } from "react-redux";
 import { api } from "../api.js";
-import { useCart } from "../context/CartContext.jsx";
+import {
+  selectCartItems,
+  selectCartSubtotal,
+  clearCart,
+} from "../redux/cartSlice.js";
 import { formatPrice, SHIPPING_FEE, FREE_SHIPPING_FROM } from "../config.js";
 
 function Checkout() {
-  const { items, subtotal, clearCart } = useCart();
+  const dispatch = useDispatch();
+  const items = useSelector(selectCartItems);
+  const subtotal = useSelector(selectCartSubtotal);
   const [form, setForm] = useState({ fullName: "", phone: "", address: "", city: "", note: "" });
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
@@ -39,7 +46,7 @@ function Checkout() {
         items: items.map((item) => ({ product: item._id, quantity: item.quantity })),
       });
       setOrder(data.data);
-      clearCart();
+      dispatch(clearCart());
     } catch (err) {
       setError(err.message);
     }

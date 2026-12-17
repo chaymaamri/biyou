@@ -1,9 +1,17 @@
 import { Link } from "react-router-dom";
-import { useCart } from "../context/CartContext.jsx";
+import { useDispatch, useSelector } from "react-redux";
+import {
+  selectCartItems,
+  selectCartSubtotal,
+  updateQuantity,
+  removeFromCart,
+} from "../redux/cartSlice.js";
 import { formatPrice, SHIPPING_FEE, FREE_SHIPPING_FROM } from "../config.js";
 
 function Cart() {
-  const { items, subtotal, updateQuantity, removeFromCart } = useCart();
+  const dispatch = useDispatch();
+  const items = useSelector(selectCartItems);
+  const subtotal = useSelector(selectCartSubtotal);
 
   if (items.length === 0) {
     return (
@@ -47,14 +55,14 @@ function Cart() {
                   value={item.quantity}
                   onChange={(e) => {
                     const quantity = Math.min(Math.max(Number(e.target.value), 1), item.stock);
-                    updateQuantity(item._id, quantity);
+                    dispatch(updateQuantity({ productId: item._id, quantity }));
                   }}
                   className="quantity"
                 />
               </td>
               <td>{formatPrice(item.price * item.quantity)}</td>
               <td>
-                <button className="link-button danger" onClick={() => removeFromCart(item._id)}>
+                <button className="link-button danger" onClick={() => dispatch(removeFromCart(item._id))}>
                   Retirer
                 </button>
               </td>

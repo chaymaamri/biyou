@@ -1,9 +1,10 @@
 import { Link } from "react-router-dom";
-import { useCart } from "../context/CartContext.jsx";
+import { useDispatch } from "react-redux";
+import { addToCart } from "../redux/cartSlice.js";
 import { formatPrice } from "../config.js";
 
 function ProductCard({ product }) {
-  const { addToCart } = useCart();
+  const dispatch = useDispatch();
   const outOfStock = product.stock === 0;
 
   return (
@@ -23,7 +24,7 @@ function ProductCard({ product }) {
         <button
           className="btn btn-small"
           disabled={outOfStock}
-          onClick={() => addToCart(product)}
+          onClick={() => dispatch(addToCart({ product }))}
         >
           {outOfStock ? "Rupture de stock" : "Ajouter au panier"}
         </button>

@@ -1,12 +1,13 @@
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
+import { useDispatch } from "react-redux";
 import { api } from "../api.js";
-import { useCart } from "../context/CartContext.jsx";
+import { addToCart } from "../redux/cartSlice.js";
 import { formatPrice } from "../config.js";
 
 function ProductDetail() {
   const { id } = useParams();
-  const { addToCart } = useCart();
+  const dispatch = useDispatch();
   const [product, setProduct] = useState(null);
   const [quantity, setQuantity] = useState(1);
   const [error, setError] = useState("");
@@ -34,7 +35,7 @@ function ProductDetail() {
   function handleAdd() {
     // La quantité doit rester entre 1 et le stock disponible
     const safeQuantity = Math.min(Math.max(quantity, 1), product.stock);
-    addToCart(product, safeQuantity);
+    dispatch(addToCart({ product, quantity: safeQuantity }));
     setAdded(true);
   }
 
